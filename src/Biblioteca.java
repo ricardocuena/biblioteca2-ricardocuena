@@ -67,7 +67,7 @@ public class Biblioteca {
         int x = hoy - enc.getD();
         double m = 0;
         if (x > 15) {
-            m = (x - 15) * 0.25;
+            m = (x - 15) * 0.5;
             if (m > 5) {
                 m = 5;
             }
@@ -105,7 +105,7 @@ public class Biblioteca {
             int x = hoy - p.getD();
             double m = 0;
             if (x > 15) {
-                m = (x - 15) * 0.25;
+                m = (x - 15) * 0.5;
                 if (m > 5) {
                     m = 5;
                 }
