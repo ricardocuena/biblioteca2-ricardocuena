@@ -1,5 +1,4 @@
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 public class Biblioteca {
@@ -24,7 +23,7 @@ public class Biblioteca {
 
     public Libro buscarPorTitulo(String titulo) {
         for (Libro l : libros) {
-            if (l.getT() == titulo) {
+            if (l.getTitulo() == titulo) {
                 return l;
             }
         }
@@ -39,7 +38,7 @@ public class Biblioteca {
             }
         }
         if (l.isPrestado() == true) {
-            System.out.println("ERROR: " + l.getT() + " ya esta prestado");
+            System.out.println("ERROR: " + l.getTitulo() + " ya esta prestado");
             return false;
         }
         if (!(cont < s.max())) {
@@ -48,7 +47,7 @@ public class Biblioteca {
         }
         l.setPrestado(true);
         prestamos.add(new Prestamo(l, s, dia));
-        System.out.println("Prestamo: " + l.getT() + " -> " + s.getNombre() + " " + s.getApellidos());
+        System.out.println("Prestamo: " + l.getTitulo() + " -> " + s.getNombre() + " " + s.getApellidos());
         return true;
     }
 
@@ -60,7 +59,7 @@ public class Biblioteca {
             }
         }
         if (enc == null) {
-            System.out.println("ERROR: " + l.getT() + " no esta prestado");
+            System.out.println("ERROR: " + l.getTitulo() + " no esta prestado");
             return 0;
         }
         // calcular multa
@@ -75,7 +74,7 @@ public class Biblioteca {
         prestamos.remove(enc);
         historico.add(enc);
         l.setPrestado(false);
-        System.out.println("Devolucion: " + l.getT() + " (" + x + " dias) multa: " + m);
+        System.out.println("Devolucion: " + l.getTitulo() + " (" + x + " dias) multa: " + m);
         return m;
     }
 
@@ -111,14 +110,14 @@ public class Biblioteca {
                 }
             }
             total = total + m;
-            System.out.println(p.getL().getT() + " | " + p.getS().getNombre() + " " + p.getS().getApellidos()
+            System.out.println(p.getL().getTitulo() + " | " + p.getS().getNombre() + " " + p.getS().getApellidos()
                     + " | " + x + " dias | multa: " + m);
         }
         System.out.println("Multas pendientes: " + total);
         System.out.println("--- Novedades disponibles ---");
         for (Libro l : libros) {
             if (esNovedad(l) && !l.isPrestado()) {
-                System.out.println(l.getT() + " (" + l.getAutor() + ", " + l.getAnyo() + ")");
+                System.out.println(l.getTitulo() + " (" + l.getAutor() + ", " + l.getAnyo() + ")");
             }
         }
         System.out.println("--- Socios ---");
@@ -136,6 +135,6 @@ public class Biblioteca {
     }
 
     private void imprimirLibro(Libro l) {
-        System.out.println(l.getT() + " (" + l.getAutor() + ")");
+        System.out.println(l.getTitulo() + " (" + l.getAutor() + ")");
     }
 }

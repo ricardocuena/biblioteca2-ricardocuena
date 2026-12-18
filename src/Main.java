@@ -37,7 +37,7 @@ public class Main {
 
         Libro buscado = b.buscarPorTitulo("La sombra del viento");
         if (buscado != null) {
-            System.out.println("Encontrado: " + buscado.getT() + " de " + buscado.getAutor());
+            System.out.println("Encontrado: " + buscado.getTitulo() + " de " + buscado.getAutor());
             b.prestar(buscado, s3, 42);
         }
 
