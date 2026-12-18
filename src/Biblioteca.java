@@ -3,6 +3,11 @@ import java.util.List;
 
 public class Biblioteca {
 
+    public static final int DIAS_PRESTAMO = 15;
+    public static final double MULTA_POR_DIA = 0.25;
+    public static final double MULTA_MAXIMA = 5;
+    private static final int ANIO_NOVEDAD = 2025;
+
     private String nombre;
     private List<Libro> libros = new ArrayList<>();
     private List<Socio> socios = new ArrayList<>();
@@ -65,10 +70,10 @@ public class Biblioteca {
 
         int diasTranscurridos = diaActual - prestamoEncontrado.getDiaPrestamo();
         double multa = 0;
-        if (diasTranscurridos > 15) {
-            multa = (diasTranscurridos - 15) * 0.25;
-            if (multa > 5) {
-                multa = 5;
+        if (diasTranscurridos > DIAS_PRESTAMO) {
+            multa = (diasTranscurridos - DIAS_PRESTAMO) * MULTA_POR_DIA;
+            if (multa > MULTA_MAXIMA) {
+                multa = MULTA_MAXIMA;
             }
         }
         prestamos.remove(prestamoEncontrado);
@@ -79,7 +84,7 @@ public class Biblioteca {
     }
 
     public boolean esNovedad(Libro l) {
-        return l.getAnyo() >= 2025;
+        return l.getAnyo() >= ANIO_NOVEDAD;
     }
 
     public void informe(int hoy) {
@@ -103,10 +108,10 @@ public class Biblioteca {
             // calcular multa
             int x = hoy - p.getDiaPrestamo();
             double m = 0;
-            if (x > 15) {
-                m = (x - 15) * 0.25;
-                if (m > 5) {
-                    m = 5;
+            if (x > DIAS_PRESTAMO) {
+                m = (x - DIAS_PRESTAMO) * MULTA_POR_DIA;
+                if (m > MULTA_MAXIMA) {
+                    m = MULTA_MAXIMA;
                 }
             }
             total = total + m;
@@ -124,7 +129,7 @@ public class Biblioteca {
         int sociosInfantiles = 0;
         int sociosAdultos = 0;
         for (Socio s : socios) {
-            if (s.getEdad() < 14) {
+            if (s.getEdad() < Socio.EDAD_MINIMA_ADULTO) {
                 sociosInfantiles++;
             } else {
                 sociosAdultos++;
