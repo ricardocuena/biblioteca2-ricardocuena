@@ -16,9 +16,14 @@ public class Main {
         b.addLibro(l5);
         b.addLibro(l6);
 
-        Socio s1 = new Socio("Ana", "Garcia Pons", "11111111A", "600111222", "ana@correo.es", 34);
-        Socio s2 = new Socio("Leo", "Marti Ferrer", "22222222B", "600333444", "leo@correo.es", 11);
-        Socio s3 = new Socio("Nuria", "Bolufer Vives", "33333333C", "600555666", "nuria@correo.es", 52);
+        Socio s1 = new Socio(new DatosSocio(
+                "Ana", "Garcia Pons", "11111111A", "600111222", "ana@correo.es", 34));
+
+        Socio s2 = new Socio(new DatosSocio(
+                "Leo", "Marti Ferrer", "22222222B", "600333444", "leo@correo.es", 11));
+
+        Socio s3 = new Socio(new DatosSocio(
+                "Nuria", "Bolufer Vives", "33333333C", "600555666", "nuria@correo.es", 52));
         b.addSocio(s1);
         b.addSocio(s2);
         b.addSocio(s3);

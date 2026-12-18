@@ -11,13 +11,13 @@ public class Socio {
     private String email;
     private int edad;
 
-    public Socio(String nombre, String apellidos, String dni, String telefono, String email, int edad) {
-        this.nombre = nombre;
-        this.apellidos = apellidos;
-        this.dni = dni;
-        this.telefono = telefono;
-        this.email = email;
-        this.edad = edad;
+    public Socio(DatosSocio datosSocio) {
+        this.nombre = datosSocio.getNombre();
+        this.apellidos = datosSocio.getApellidos();
+        this.dni = datosSocio.getDni();
+        this.telefono = datosSocio.getTelefono();
+        this.email = datosSocio.getEmail();
+        this.edad = datosSocio.getEdad();
     }
 
     public String getNombre() {
