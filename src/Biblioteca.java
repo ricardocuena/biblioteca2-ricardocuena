@@ -69,13 +69,7 @@ public class Biblioteca {
         }
 
         int diasTranscurridos = diaActual - prestamoEncontrado.getDiaPrestamo();
-        double multa = 0;
-        if (diasTranscurridos > DIAS_PRESTAMO) {
-            multa = (diasTranscurridos - DIAS_PRESTAMO) * MULTA_POR_DIA;
-            if (multa > MULTA_MAXIMA) {
-                multa = MULTA_MAXIMA;
-            }
-        }
+        double multa = prestamoEncontrado.calcularMulta(diaActual);
         prestamos.remove(prestamoEncontrado);
         historico.add(prestamoEncontrado);
         l.setPrestado(false);
@@ -107,13 +101,7 @@ public class Biblioteca {
         for (Prestamo p : prestamos) {
             // calcular multa
             int x = hoy - p.getDiaPrestamo();
-            double m = 0;
-            if (x > DIAS_PRESTAMO) {
-                m = (x - DIAS_PRESTAMO) * MULTA_POR_DIA;
-                if (m > MULTA_MAXIMA) {
-                    m = MULTA_MAXIMA;
-                }
-            }
+            double m = p.calcularMulta(hoy);
             total = total + m;
             System.out.println(p.getLibro().getTitulo() + " | " + p.getSocio().getNombre() + " " + p.getSocio().getApellidos()
                     + " | " + x + " dias | multa: " + m);
