@@ -6,7 +6,7 @@ public class Biblioteca {
     public static final int DIAS_PRESTAMO = 15;
     public static final double MULTA_POR_DIA = 0.25;
     public static final double MULTA_MAXIMA = 5;
-    private static final int ANIO_NOVEDAD = 2025;
+    public static final int ANIO_NOVEDAD = 2025;
 
     private String nombre;
     private List<Libro> libros = new ArrayList<>();
@@ -77,9 +77,6 @@ public class Biblioteca {
         return multa;
     }
 
-    public boolean esNovedad(Libro l) {
-        return l.getAnyo() >= ANIO_NOVEDAD;
-    }
 
     public void informe(int hoy) {
 
@@ -109,7 +106,7 @@ public class Biblioteca {
         System.out.println("Multas pendientes: " + total);
         System.out.println("--- Novedades disponibles ---");
         for (Libro l : libros) {
-            if (esNovedad(l) && !l.isPrestado()) {
+            if (l.esNovedad() && !l.isPrestado()) {
                 System.out.println(l.getTitulo() + " (" + l.getAutor() + ", " + l.getAnyo() + ")");
             }
         }
