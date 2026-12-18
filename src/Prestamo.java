@@ -1,37 +1,36 @@
 public class Prestamo {
 
-    private Libro l;
-    private Socio s;
-    private int d;
+    private Libro libro;
+    private Socio socio;
+    private int diaPrestamo;
 
     public Prestamo(Libro l, Socio s, int d) {
-        this.l = l;
-        this.s = s;
-        this.d = d;
+        this.libro = l;
+        this.socio = s;
+        this.diaPrestamo = d;
     }
 
-    public Libro getL() {
-        return l;
+    public Libro getLibro() {
+        return libro;
     }
 
-    public Socio getS() {
-        return s;
+    public Socio getSocio() {
+        return socio;
     }
 
-    public int getD() {
-        return d;
+    public int getDiaPrestamo() {
+        return diaPrestamo;
     }
 
-    // calcula la multa
-    public double calc(int hoy) {
-        int x = hoy - d;
-        double m = 0;
-        if (x > 15) {
-            m = (x - 15) * 0.25;
-            if (m > 5) {
-                m = 5;
+    public double calcularMulta(int diaActual) {
+        int diasRetraso = diaActual - diaPrestamo;
+        double multa = 0;
+        if (diasRetraso > 15) {
+            multa = (diasRetraso - 15) * 0.25;
+            if (multa > 5) {
+                multa = 5;
             }
         }
-        return m;
+        return multa;
     }
 }

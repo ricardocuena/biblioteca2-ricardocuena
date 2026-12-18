@@ -1,22 +1,22 @@
 public class Libro {
 
-    private String t;
+    private String titulo;
     private String autor;
     private String isbn;
-    // numero de paginas
+
     private int anyo;
     private boolean prestado;
 
-    public Libro(String t, String autor, String isbn, int anyo) {
-        this.t = t;
+    public Libro(String titulo, String autor, String isbn, int anyo) {
+        this.titulo = titulo;
         this.autor = autor;
         this.isbn = isbn;
         this.anyo = anyo;
         this.prestado = false;
     }
 
-    public String getT() {
-        return t;
+    public String getTitulo() {
+        return titulo;
     }
 
     public String getAutor() {
