@@ -25,12 +25,15 @@ public class Prestamo {
     public double calcularMulta(int diaActual) {
         int diasRetraso = diaActual - diaPrestamo;
         double multa = 0;
-        if (diasRetraso > 15) {
-            multa = (diasRetraso - 15) * 0.25;
-            if (multa > 5) {
-                multa = 5;
+
+        if (diasRetraso > Biblioteca.DIAS_PRESTAMO) {
+            multa = (diasRetraso - Biblioteca.DIAS_PRESTAMO) * Biblioteca.MULTA_POR_DIA;
+
+            if (multa > Biblioteca.MULTA_MAXIMA) {
+                multa = Biblioteca.MULTA_MAXIMA;
             }
         }
+
         return multa;
     }
 }
