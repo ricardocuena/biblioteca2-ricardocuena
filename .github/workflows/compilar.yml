@@ -29,6 +29,9 @@ jobs:
       - name: Comprobar la salida
         run: |
           java -cp out Main > salida.txt
+          
+          echo "=== RESULTADO REAL DEL PROGRAMA ==="
+          cat salida.txt
 
           grep -F "Prestamo: El Quijote -> Ana Garcia Pons" salida.txt
           grep -F "ERROR: El Quijote ya esta prestado" salida.txt
@@ -38,5 +41,5 @@ jobs:
           grep -F "Encontrado: La sombra del viento de Carlos Ruiz Zafon" salida.txt
           grep -F "INFORME Biblioteca Municipal de Xabia - dia 50" salida.txt
           grep -F "Infantiles: 1 | Adultos: 2" salida.txt
-                    grep -F "Codigo limpio | Ana Garcia Pons | 28 dias | multa: 3.25" salida.txt
+          grep -F "Codigo limpio | Ana Garcia Pons | 28 dias | multa: 3.25" salida.txt
           grep -F "El dragon de Xabia | Leo Marti Ferrer | 26 dias | multa: 2.75" salida.txt
